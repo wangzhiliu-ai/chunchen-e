@@ -462,82 +462,65 @@ body[data-id="about"] .city h1{max-width:14em;font-size:clamp(1.85rem,3vw,3.5rem
 .fieldpanel.show .fieldimg{animation:appear .4s ease-out}
 @media(max-width:760px){.city h2{max-width:13em;text-wrap:balance}.fieldimg{overflow:hidden}.fieldtabs button{font-size:clamp(.84rem,3.84vw,1rem)}}
 @media(min-width:1100px){.city h2{max-width:16em}}
-/* Chip bridge — image, traces and anchors share one coordinate system. */
-.hero[data-current="0"]{background:#f4f9ff;--stage:clamp(500px,43.2vw,1010px)}
+/* Wafer light bridge. Keep the art, light paths and localized controls
+   on the same canvas, without cropping the outer equipment. */
+.hero[data-current="0"]{--stage:clamp(494px,42vw,895px);background:linear-gradient(90deg,#f7fbff 5%,#f3f9ff 36%,transparent 64%),linear-gradient(180deg,#cfe3fc,#eaf4ff 47%,#d6e7fc)}
 .hero[data-current="0"]:before{display:none}
 .hero[data-current="0"] .stage{pointer-events:none}
 .hero[data-current="0"] .stage :is(button,a){pointer-events:auto}
-.hero .scene0{height:100%;width:62%;inset:0 0 auto auto;pointer-events:none}
-.bridge-art{position:absolute;inset:0;isolation:isolate}
-.scene0 img{object-fit:fill;mask-image:linear-gradient(90deg,transparent 0%,#0002 4%,#000c 13%,#000 18%);pointer-events:none}
-.hero:not([data-current="0"]) .bridge-path{visibility:hidden}
+.hero .scene0{width:min(61%,1290px);height:100%;inset:0 max(0px,50% - 1180px) auto auto;pointer-events:none}
+.bridge-art{position:absolute;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1672 / 941;isolation:isolate}
+.bridge-art:before{content:"";position:absolute;inset:0 0 -14%;background:radial-gradient(ellipse 52% 25% at 50% 70%,#295589 25%,#507dac 57%,#6994c470 76%,transparent 100%)}
+.scene0 img{--fade:linear-gradient(90deg,transparent,#000 8%);object-fit:contain;mask-image:var(--fade),linear-gradient(transparent,#000 21%,#000 98%,transparent),radial-gradient(ellipse 62% 66% at 50% 40%,#000 89%,transparent 100%);mask-composite:intersect}
+@media(min-width:2361px){.scene0 img{--fade:linear-gradient(90deg,transparent,#000 8%,#000 96%,transparent)}}
+.spark{animation:pin 4.48s ease-in-out var(--phase) infinite}
+@keyframes pin{0%,24%,100%{opacity:.1}10%,13%{opacity:1}}
 .hero:not([data-current="0"]) .scene0 *{animation-play-state:paused}
+.hero:not([data-current="0"]) .bridge-path{visibility:hidden;transition:visibility 0s .55s}
 .bridge-path{list-style:none;position:absolute;inset:0;z-index:2;padding:0;margin:0}
-.bridge-path li{position:absolute;top:var(--tag);height:calc(var(--pin) - var(--tag));left:var(--x);width:0}
-.bridge-path li:before,.bridge-path li:after{content:"";position:absolute;left:0;transform:translateX(-50%);pointer-events:none}
-.bridge-path li:before{width:2px;top:0;height:100%;background:linear-gradient(#0d5af6,#1ca3ff);box-shadow:0 0 0 1px #fff9}
-.bridge-path li:after{bottom:-6px;width:10px;height:10px;border:2px solid white;border-radius:50%;background:#085df1;box-shadow:0 0 0 4px #0b73ff40,0 0 9px #f0fcff;animation:pin 4.48s ease-in-out var(--phase) infinite}
-@keyframes pin{0%,24%,100%{background-color:#085df1}9%,13%{background-color:#ffb21a;box-shadow:0 0 0 6px #ffbe3466,0 0 14px 5px #ffdf91}}
-.bridge-tag{position:absolute;inset:0 auto auto 0;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;pointer-events:auto;white-space:nowrap;color:#072c65;font-size:clamp(.96rem,1.19vw,1.45rem);line-height:1.28;letter-spacing:.025em;font-weight:650;background:linear-gradient(165deg,#fffffff7,#f3f9ffef);border:1px solid white;box-shadow:0 0 0 1px #0956c52b,0 4px 14px #09439424;min-height:42px;padding:.55em .9em;border-radius:7px;z-index:1}
-.bridge-tag:hover,.bridge-tag:focus-visible{color:white;background:#095bea;box-shadow:0 0 0 1px #075cf1,0 6px 18px #06469e45;transform:translate(-50%,calc(-50% - 3px))}
-.bridge-tag:hover:after{content:"";position:absolute;inset:100% 0 -6px}
-html[lang=en] .bridge-tag{font-size:clamp(.9rem,1.06vw,1.3rem);letter-spacing:0}
+/* Opaque buttons replace the captions in the approved illustration. Keep
+   their coverage on hover, keyboard focus and while switching languages. */
+.bridge-path li{--tag-width:max(13.4%,5.65em);position:absolute;top:var(--y);left:clamp(calc(var(--tag-width)/2 + 1.4%),var(--x),calc(98.6% - var(--tag-width)/2));width:var(--tag-width);height:8.1%;min-height:36px;transform:translate(-50%,-50%);font-size:clamp(.88rem,1.31vw,1.7rem)}
+.bridge-path li:last-child{--tag-width:max(16.4%,6.55em)}
+.bridge-tag{display:flex;align-items:center;justify-content:center;pointer-events:auto;color:#092f69;font-weight:650;letter-spacing:.025em;line-height:1.18;width:100%;height:100%;border:1px solid white;border-radius:7px;background:linear-gradient(165deg,#fff,#eff7ff);box-shadow:0 0 0 1px #0956c52b,0 4px 14px #09439424}
+.bridge-tag:hover,.bridge-tag:focus-visible{color:white;background:#095bea;box-shadow:0 0 0 1px #075cf1,0 6px 18px #06469e45}
+html[lang=en] .bridge-path li{--tag-width:max(17.5%,9em);font-size:clamp(.85rem,1.1vw,1.4rem)}
+html[lang=en] .bridge-tag{letter-spacing:0}
 .chip-detail h4{margin:22px 0 7px}
 .chip-detail .kicker{padding-right:30px}
 .chip-detail h3{font-size:1.75rem}
-html[lang=en] .story:first-child p{max-width:40%}
-html[lang=en] .story:first-child h1{max-width:44%}
+html[lang=en] .story:first-child p,html[lang=en] .story:first-child h1{max-width:36%}
 @media(min-width:951px){html[lang=zh-CN] .story:first-child strong{font-size:clamp(1.74rem,2.79vw,3.6rem)}}
-@media(min-width:761px){html[lang=en] .story:first-child strong{font-size:.52em;text-wrap:balance}}
-@media(min-width:951px){
- .hero .bridge-art{top:4%}
- .hero .scene0:before{content:"";position:absolute;inset:0 0 auto;height:calc(4% + 1px);background:url('assets/chip-bridge.webp') center top/100% 13500%;mask-image:linear-gradient(90deg,transparent 0%,#0002 4%,#000c 13%,#000 18%)}
+@media(min-width:761px){
+ html[lang=en] .story:first-child strong{font-size:.52em;text-wrap:balance}
+ .hero[data-current="0"] .motion{background:#f5faffdf;color:#123762;border:1px solid #95aed6}
 }
-@media(min-width:1151px) and (max-width:1380px){
- html[lang=en] .bridge-tag{padding-inline:.45em;font-size:clamp(.87rem,1.05vw,.96rem)}
- html[lang=en] .bridge-path li:first-child .bridge-tag{left:-1vw}
-}
-@media(min-width:2200px){.hero[data-current="0"]{--stage:40vw}}
 @media(min-width:761px) and (max-width:1150px){
  .hero[data-current="0"]{--stage:clamp(448px,47.7vw,529px)}
  .hero[data-current="0"] .stage{padding-block:36px 90px}
  .hero[data-current="0"] .slider,.hero[data-current="0"] .motion{bottom:22px}
- .hero .scene0{width:63%}
  .story:first-child strong{font-size:2.95vw}
- .bridge-tag{padding:.54em .68em;font-size:clamp(.88rem,1.43vw,1rem);min-height:36px}
- html[lang=en] .bridge-tag{width:9vw;min-height:46px;white-space:normal;font-size:.88rem;padding:.35em .4em}
  html[lang=en] .story:first-child h1{font-size:4.1vw}
- html[lang=en] .story:first-child p{font-size:1rem;max-width:41%}
+ html[lang=en] .story:first-child p{font-size:1rem}
+ html[lang=en] .bridge-path li{--tag-width:19%;min-height:41px}
 }
+@media(min-width:951px) and (max-width:1350px){html[lang=en] .story:first-child .btn{padding-inline:1.2vw;font-size:clamp(.94rem,1.47vw,1rem)}}
 @media(min-width:761px) and (max-width:950px){
- .hero .scene0{width:62%}
- .bridge-art{top:auto;height:48vw;bottom:0}
- .scene0 img{mask-image:linear-gradient(90deg,transparent,#000 17%),linear-gradient(transparent,#000 8%);mask-composite:intersect}
  .story:first-child p{font-size:1rem}
- .bridge-tag{font-size:.86rem;padding:.42em .54em}
  .story:first-child .row{gap:10px}
  .story:first-child .btn{padding-inline:13px}
- html[lang=en] .story:first-child .btn{font-size:.88rem;padding-inline:10px}
+ html[lang=en] .story:first-child .btn{font-size:clamp(.82rem,1.6vw,.94rem);padding-inline:1vw;gap:.45em}
 }
 @media(max-width:760px){
- .hero[data-current="0"]{--picture:min(66.6667vw,495px);--stage:auto;background:linear-gradient(#f7fbff 4%,#eef6ff 60%,#deeefe)}
- .hero[data-current="0"] .stage{padding-bottom:calc(var(--picture) + 54px)}
- .hero .scene0{inset:auto 0 38px;height:var(--picture);width:100%;mask-image:none}
- .scene0 img{mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent 100%)}
-
- .bridge-path li:first-child{--tag:25%!important}
- .bridge-path li:nth-child(2){--tag:29.5%!important}
- .bridge-path li:nth-child(3){--tag:34%!important}
- .bridge-tag{left:var(--nudge);font-size:clamp(.83rem,3.53vw,1.02rem);padding:.43em .56em;letter-spacing:0;border-radius:5px;min-height:32px}
- .bridge-tag:before{content:"";position:absolute;inset:-7px -2px}
- .bridge-path li:before{width:1.5px}
- .bridge-path li:after{width:8px;height:8px}
- html[lang=en] .bridge-tag{width:21vw;white-space:normal;font-size:clamp(.76rem,3.4vw,.96rem);padding:.38em .12em;line-height:1.16}
+ .hero[data-current="0"]{--picture:56.28vw;--stage:auto;background:linear-gradient(#f7fbff 4%,#eef6ff 47%,#d6e8ff)}
+ .hero[data-current="0"] .stage{padding-bottom:calc(var(--picture) + 94px)}
+ .hero .scene0{inset:auto 0 62px;height:var(--picture);width:100%;mask-image:none}
+ .scene0 img{--fade:linear-gradient(#000,#000)}
+ .bridge-path li{font-size:clamp(.78rem,3.53vw,1rem);min-height:33px}
+ .bridge-tag{border-radius:5px;letter-spacing:0}
+ .bridge-tag:before{content:"";position:absolute;inset:-5px 0}
+ html[lang=en] .bridge-path li{--tag-width:22.5%;font-size:clamp(.73rem,3.3vw,.94rem);min-height:39px}
  html[lang=en] .story:first-child h1,html[lang=en] .story:first-child p{max-width:100%}
  .hero[data-current="0"] .slider{bottom:12px}
  .hero[data-current="0"] .motion{bottom:15px}
-}
-@media(max-width:360px){
- .bridge-tag{font-size:.78rem;padding:.35em .38em}
- html[lang=en] .bridge-tag{font-size:.725rem;width:21.6vw}
 }
