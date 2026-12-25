@@ -72,10 +72,13 @@ $('#ask').onsubmit=e=>{
  reply(i<0?5:i);input.value=''
 }
 if($('.hero')){
+ all('.bridge-tag').forEach(button=>button.onclick=()=>{
+  document.getElementById(button.getAttribute('aria-controls')).showModal()
+ })
  const stories=all('.story'),dots=all('[data-slide]'),hero=$('.hero')
  let index=0,start
  function slide(i){
-  index=(i+3)%3;hero.dataset.current=index
+  index=(i+3)%3;hero.dataset.current=index;$('.bridge-path').inert=index!==0
   stories.forEach((el,j)=>{el.hidden=j!==index;dots[j].setAttribute('aria-current',String(index===j))})
   $('.slider b').textContent='0'+(index+1)
  }
@@ -159,6 +162,13 @@ if($('.basket')){
 if($('#lead')){
  const lead=$('#lead'),f=lead.elements,draft=$('#draft'),message=$('#draft textarea'),note=$('#draft .notice')
  if(/^[0-5]$/.test(query.get('topic')))f.topic.value=query.get('topic')
+ if($('#interest')&&/^[0-3]$/.test(query.get('chain'))&&!f.message.value){
+  const topic=all('#interest>div')[Number(query.get('chain'))]
+  const prompt=()=>tr('希望咨询'+$('[lang="zh-CN"]',topic).textContent+'相关业务。','I would like to discuss '+$('[lang="en"]',topic).textContent.toLowerCase()+'.')
+  let initial=prompt()
+  f.message.value=initial
+  addEventListener('cc-language',()=>{if(f.message.value===initial){initial=prompt();f.message.value=initial}})
+ }
  lead.onsubmit=e=>{
   e.preventDefault()
   const error=$('.error',lead);error.textContent=''
