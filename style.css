@@ -96,6 +96,11 @@ html[lang=en] .story p{line-height:1.6;letter-spacing:0}
 .quick a:hover .icon{transform:translateY(-2px)}
 .quick b{display:block;font-size:clamp(1.1rem,1.35vw,1.46rem);font-weight:630}
 .quick small{font-size:.94rem;display:block;margin-top:4px}
+.section-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px clamp(20px,1.8vw,32px)}
+.section-title p{max-width:48em;line-height:1.7}
+.delivery{display:flex;gap:12px;align-items:baseline;margin:13px 0 0;line-height:1.75;color:#274363;font-size:1rem}
+.delivery b{color:#0a59cd;flex:none;font-weight:600}
+.delivery+.notes{margin-top:22px}
 .shead{align-items:end;margin-bottom:clamp(30px,2.8vw,48px)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,7vw,144px)}
 .lab{color:white;overflow:hidden;background:radial-gradient(ellipse at 74% 51%,#0c4392 0%,#072652 30%,#031634 65%);isolation:isolate;position:relative}
@@ -107,7 +112,7 @@ html[lang=en] .story p{line-height:1.6;letter-spacing:0}
 .modes{display:flex;gap:24px;border-bottom:1px solid #b8d4ff3a;margin-top:28px}
 .modes button{padding:10px 5px;color:#c4d5f3;border-bottom:3px solid transparent;font-size:1.125rem}
 .modes [aria-pressed=true]{color:white;border-color:#59bcff}
-.mode-text p{margin:15px 0 30px;font-size:1rem;min-height:3.3em}
+.mode-text p{margin:21px 0 30px;font-size:clamp(1rem,1.15vw,1.22rem);min-height:5.65em;text-wrap:pretty}
 .render canvas{width:100%;aspect-ratio:4/3;display:block;touch-action:pan-y;cursor:grab}
 .render canvas:active{cursor:grabbing}
 .caption{color:#c9dffd;justify-content:center;gap:14px}
@@ -120,9 +125,13 @@ html[lang=en] .story p{line-height:1.6;letter-spacing:0}
 .image1{background-position:99% 1%}
 .image2{background-position:1% 99%}
 .image3{background-position:99% 99%}
-.card:before{content:"";z-index:-1;background:linear-gradient(transparent 10%,#051d3b77 39%,#02122be8 76%,#041832)}
+.card:before{content:"";z-index:-1;background:linear-gradient(transparent 10%,#051d3b9a 43%,#02122bea 76%,#041832)}
 .card:hover .art{transform:scale(1.06)}
-.card p{color:#e1edff;font-size:1rem;line-height:1.66;margin-top:12px}
+.cards{grid-auto-rows:1fr}
+.card>div:last-child{width:100%}
+@media(min-width:761px){.card p{min-height:4.98em}}
+@media(max-width:760px){.cards{grid-auto-rows:auto}}
+.card p{color:#edf5ff;font-size:1rem;line-height:1.66;margin-top:12px}
 .card .icon{width:32px;height:32px;margin-bottom:15px;stroke-width:1.5}
 .tabs,.nodes{gap:clamp(15px,2.7vw,50px);flex-wrap:wrap}
 .tabs{border-bottom:1px solid #bfcfe4}
@@ -164,10 +173,13 @@ details:last-child{border-bottom:1px solid #cddbee}
 summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:1.13rem;font-weight:620}
 summary::-webkit-details-marker{display:none}
 details[open] summary{color:var(--blue)}
+summary .icon{margin-right:5px}
 details[open] .icon{transform:rotate(45deg)}
 details p{padding-bottom:20px}
-.city{padding:clamp(75px,9vw,170px) 0;color:white;background:linear-gradient(90deg,#02142eff 0%,#031e42de 34%,#06153015 84%),url('assets/chongqing.webp') center 60%/cover}
-.city h2,.city p{max-width:min(675px,57vw)}
+.city{padding:clamp(68px,6.5vw,122px) 0;color:white;background:linear-gradient(90deg,#02142eff 0%,#031e42e6 42%,#021735b0 64%,#0615301a 92%),url('assets/chongqing.webp') center 60%/cover}
+.city h2,.city p{max-width:min(760px,56vw)}
+.city p+p{margin-top:.85em}
+.city p{color:#edf5ff;text-shadow:0 1px 5px #011b39aa}
 .city .btn{margin-top:30px}
 .articles,.catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.2vw,42px)}
 .articlepic{aspect-ratio:1.88;margin-bottom:20px;background-size:cover}
@@ -394,7 +406,7 @@ dialog textarea{margin-block:13px}
  .nodes{gap:6px}
  .nodes button{font-size:.94rem;padding:7px 9px}
  .city p,.city h2,.intro p,.intro h1{max-width:100%}
- .city{padding-block:60px;background-position:68% center;background-image:linear-gradient(90deg,#041735f3,#0319399c),url('assets/chongqing.webp')}
+ .city{padding-block:60px;background-position:68% center;background-image:linear-gradient(90deg,#041735f5,#031939c9),url('assets/chongqing.webp')}
  .intro{padding:44px 0;background-image:linear-gradient(90deg,#eef6ff,#eaf4ffce),url('assets/board.webp')!important}
  .articlepic{margin-bottom:10px}
  .articles{row-gap:30px}
@@ -471,21 +483,17 @@ body[data-id="about"] .city h1{max-width:14em;font-size:clamp(1.85rem,3vw,3.5rem
 .hero .scene0{width:min(61%,1290px);height:100%;inset:0 max(0px,50% - 1180px) auto auto;pointer-events:none}
 .bridge-art{position:absolute;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1672 / 941;isolation:isolate}
 .bridge-art:before{content:"";position:absolute;inset:0 0 -14%;background:radial-gradient(ellipse 52% 25% at 50% 70%,#295589 25%,#507dac 57%,#6994c470 76%,transparent 100%)}
-.scene0 img{--fade:linear-gradient(90deg,transparent,#000 8%);object-fit:contain;mask-image:var(--fade),linear-gradient(transparent,#000 21%,#000 98%,transparent),radial-gradient(ellipse 62% 66% at 50% 40%,#000 89%,transparent 100%);mask-composite:intersect}
-@media(min-width:2361px){.scene0 img{--fade:linear-gradient(90deg,transparent,#000 8%,#000 96%,transparent)}}
+.bridge-backdrop{display:block;position:absolute;inset:0;width:100%;height:100%;--fade:linear-gradient(90deg,transparent,#000 8%);mask-image:var(--fade),linear-gradient(transparent,#000 21%,#000 98%,transparent),radial-gradient(ellipse 62% 66% at 50% 40%,#000 89%,transparent 100%);mask-composite:intersect}
+@media(min-width:2361px){.bridge-backdrop{--fade:linear-gradient(90deg,transparent,#000 8%,#000 96%,transparent)}}
 .spark{animation:pin 4.48s ease-in-out var(--phase) infinite}
 @keyframes pin{0%,24%,100%{opacity:.1}10%,13%{opacity:1}}
 .hero:not([data-current="0"]) .scene0 *{animation-play-state:paused}
 .hero:not([data-current="0"]) .bridge-path{visibility:hidden;transition:visibility 0s .55s}
 .bridge-path{list-style:none;position:absolute;inset:0;z-index:2;padding:0;margin:0}
-/* Opaque buttons replace the captions in the approved illustration. Keep
-   their coverage on hover, keyboard focus and while switching languages. */
-.bridge-path li{--tag-width:max(13.4%,5.65em);position:absolute;top:var(--y);left:clamp(calc(var(--tag-width)/2 + 1.4%),var(--x),calc(98.6% - var(--tag-width)/2));width:var(--tag-width);height:8.1%;min-height:36px;transform:translate(-50%,-50%);font-size:clamp(.88rem,1.31vw,1.7rem)}
-.bridge-path li:last-child{--tag-width:max(16.4%,6.55em)}
-.bridge-tag{display:flex;align-items:center;justify-content:center;pointer-events:auto;color:#092f69;font-weight:650;letter-spacing:.025em;line-height:1.18;width:100%;height:100%;border:1px solid white;border-radius:7px;background:linear-gradient(165deg,#fff,#eff7ff);box-shadow:0 0 0 1px #0956c52b,0 4px 14px #09439424}
-.bridge-tag:hover,.bridge-tag:focus-visible{color:white;background:#095bea;box-shadow:0 0 0 1px #075cf1,0 6px 18px #06469e45}
-html[lang=en] .bridge-path li{--tag-width:max(17.5%,9em);font-size:clamp(.85rem,1.1vw,1.4rem)}
-html[lang=en] .bridge-tag{letter-spacing:0}
+/* Keep the devices interactive without putting labels over the scene. */
+.bridge-path li{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);width:clamp(44px,13%,154px);aspect-ratio:1.18;min-height:44px}
+.bridge-tag{display:block;pointer-events:auto;width:100%;height:100%;border-radius:50%}
+.bridge-tag:hover,.bridge-tag:focus-visible{background:radial-gradient(closest-side,#fff7,#90e6ff35 60%,transparent)}
 .chip-detail h4{margin:22px 0 7px}
 .chip-detail .kicker{padding-right:30px}
 .chip-detail h3{font-size:1.75rem}
@@ -502,7 +510,6 @@ html[lang=en] .story:first-child p,html[lang=en] .story:first-child h1{max-width
  .story:first-child strong{font-size:2.95vw}
  html[lang=en] .story:first-child h1{font-size:4.1vw}
  html[lang=en] .story:first-child p{font-size:1rem}
- html[lang=en] .bridge-path li{--tag-width:19%;min-height:41px}
 }
 @media(min-width:951px) and (max-width:1350px){html[lang=en] .story:first-child .btn{padding-inline:1.2vw;font-size:clamp(.94rem,1.47vw,1rem)}}
 @media(min-width:761px) and (max-width:950px){
@@ -515,12 +522,25 @@ html[lang=en] .story:first-child p,html[lang=en] .story:first-child h1{max-width
  .hero[data-current="0"]{--picture:56.28vw;--stage:auto;background:linear-gradient(#f7fbff 4%,#eef6ff 47%,#d6e8ff)}
  .hero[data-current="0"] .stage{padding-bottom:calc(var(--picture) + 94px)}
  .hero .scene0{inset:auto 0 62px;height:var(--picture);width:100%;mask-image:none}
- .scene0 img{--fade:linear-gradient(#000,#000)}
- .bridge-path li{font-size:clamp(.78rem,3.53vw,1rem);min-height:33px}
- .bridge-tag{border-radius:5px;letter-spacing:0}
- .bridge-tag:before{content:"";position:absolute;inset:-5px 0}
- html[lang=en] .bridge-path li{--tag-width:22.5%;font-size:clamp(.73rem,3.3vw,.94rem);min-height:39px}
+ .bridge-backdrop{--fade:linear-gradient(#000,#000)}
  html[lang=en] .story:first-child h1,html[lang=en] .story:first-child p{max-width:100%}
  .hero[data-current="0"] .slider{bottom:12px}
  .hero[data-current="0"] .motion{bottom:15px}
+}
+@media(max-width:950px){
+ .story:first-child .btn{padding-inline:clamp(8px,1.5vw,14px);gap:.42em}
+ html[lang=en] .story:first-child .btn{padding-inline:9px}
+}
+@media(max-width:760px){
+ .section-title{display:block}
+ .section-title p{margin-top:10px}
+ .story:first-child .btn{padding-inline:14px}
+ html[lang=en] .story:first-child .btn{font-size:.9rem}
+ .mode-text p{min-height:5.65em;margin-bottom:19px}
+ .story:first-child .row{gap:10px}
+}
+@media(max-width:380px){
+ .story:first-child .btn,html[lang=en] .story:first-child .btn{font-size:.88rem;gap:5px;padding-inline:9px}
+ html[lang=en] .story:first-child .btn .icon{display:none}
+ .fieldtabs button{font-size:clamp(.795rem,3.95vw,.9rem)}
 }
